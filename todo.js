@@ -15,6 +15,14 @@ export const todo = {
                 todo.init();
             } else { alert("Nom invalide !"); }
         };
+            document.querySelectorAll('.delete-task').forEach(btn => {
+        btn.onclick = () => {
+            const newTasks = tasks.filter(t => t.id != btn.dataset.id);
+            storage.save(newTasks);
+            todo.init();
+        };
+    });
     }
+    
 }
     
