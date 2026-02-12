@@ -16,5 +16,19 @@ export const timer = {
     document.getElementById('reset-timer').onclick = timer.reset;
     document.getElementById('timer-select').onchange = (e) => currentTask = e.target.value;
 },
+toggle: () => {
+    if (timerId) { 
+        clearInterval(timerId); 
+        timerId = null; 
+    }
+    else { 
+        timerId = setInterval(() => { 
+            timeLeft--; 
+            timer.render(); 
+            if(timeLeft<=0) clearInterval(timerId); 
+        }, 1000); 
+    }
+    timer.render();
+},
 
 };
