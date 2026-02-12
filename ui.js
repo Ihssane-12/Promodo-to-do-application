@@ -1,8 +1,10 @@
+
 export const ui = {
     clean: () => document.getElementById('main-content').innerHTML = '',
     
     render: (html) => document.getElementById('main-content').innerHTML = html,
-        getHomeHTML: (tasks) => {
+
+    getHomeHTML: (tasks) => {
         let listHTML = tasks.map(t => `
             <div class="bg-[#f3e8ff] p-4 rounded-3xl flex justify-between items-center mb-3 shadow-sm">
                 <div class="flex items-center gap-3">
@@ -16,7 +18,8 @@ export const ui = {
                 <p class="font-bold text-gray-700 mb-4">Today's Tasks</p>
                 ${listHTML || '<p class="text-center opacity-50 italic">"No tasks today? Take a breath!"</p>'}`;
     },
-        getTasksHTML: (tasks) => {
+
+    getTasksHTML: (tasks) => {
         let listHTML = tasks.map(t => `
             <div class="bg-[#f3e8ff] p-4 rounded-3xl flex justify-between items-center mb-3">
                 <p class="font-bold text-sm">${t.title}</p>
@@ -28,7 +31,8 @@ export const ui = {
                 <button id="add-task-btn" class="w-full bg-[#c084fc] text-white p-2 rounded-xl mb-6">Add Task</button>
                 <div class="space-y-2">${listHTML}</div>`;
     },
-        getTimerHTML: (mins, secs, tasks, selected) => {
+
+    getTimerHTML: (mins, secs, tasks, selected) => {
         let options = tasks.map(t => `<option value="${t.title}" ${selected === t.title ? 'selected' : ''}>${t.title}</option>`).join('');
         return `<h2 class="text-center text-xl font-bold mb-8">Timer</h2>
                 <select id="timer-select" class="w-full p-2 mb-8 rounded-full bg-white outline-none text-center">
@@ -42,5 +46,4 @@ export const ui = {
                     <button id="reset-timer" class="bg-white text-purple-500 border border-purple-200 px-8 py-3 rounded-2xl">Reset</button>
                 </div>`;
     }
-
-}
+};
