@@ -1,4 +1,3 @@
-todo.js
 import { storage } from './storage.js';
 import { ui } from './ui.js';
 

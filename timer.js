@@ -1,4 +1,3 @@
-timer.js
 import { ui } from './ui.js';
 import { storage } from './storage.js';
 
