@@ -30,5 +30,9 @@ toggle: () => {
     }
     timer.render();
 },
+reset: () => { 
+    timeLeft = 25 * 60; 
+    timer.render(); 
+}
 
 };
