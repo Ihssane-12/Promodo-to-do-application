@@ -28,4 +28,19 @@ export const ui = {
                 <button id="add-task-btn" class="w-full bg-[#c084fc] text-white p-2 rounded-xl mb-6">Add Task</button>
                 <div class="space-y-2">${listHTML}</div>`;
     },
+        getTimerHTML: (mins, secs, tasks, selected) => {
+        let options = tasks.map(t => `<option value="${t.title}" ${selected === t.title ? 'selected' : ''}>${t.title}</option>`).join('');
+        return `<h2 class="text-center text-xl font-bold mb-8">Timer</h2>
+                <select id="timer-select" class="w-full p-2 mb-8 rounded-full bg-white outline-none text-center">
+                    <option value="">Select Task</option>${options}
+                </select>
+                <div class="bg-white w-56 h-56 mx-auto rounded-[40px] flex flex-col items-center justify-center shadow-xl mb-10 border-2 border-purple-100">
+                    <span class="text-5xl font-bold">${mins}:${secs < 10 ? '0' : ''}${secs}</span>
+                </div>
+                <div class="flex justify-center gap-4">
+                    <button id="start-stop-timer" class="bg-[#a855f7] text-white px-8 py-3 rounded-2xl shadow-lg">Start/Pause</button>
+                    <button id="reset-timer" class="bg-white text-purple-500 border border-purple-200 px-8 py-3 rounded-2xl">Reset</button>
+                </div>`;
+    }
+
 }
